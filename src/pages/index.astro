@@ -6,9 +6,10 @@ import '@fontsource/poppins/600.css';
 import '@fontsource/poppins/700.css';
 import '@fontsource/playfair-display/400-italic.css';
 import '@fontsource/bodoni-moda/500.css';
+import '@fontsource/alex-brush/400.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import { wa, AGENDA, RESENA, INSTAGRAM, DIRECCION, MAPS, precios, clp } from '../data/sitio.js';
+import { wa, AGENDA, RESENA, INSTAGRAM, DIRECCION, MAPS, precios, clp, GIFT_MONTOS, GIFT_FRASE, WHATSAPP } from '../data/sitio.js';
 
 const titulo = 'Lara Hair Club · Expertas en rubios en La Serena';
 const descripcion = 'Balayage, babylights y tratamientos personalizados en La Serena, con diagnóstico y asesoría profesional. Agenda tu hora por WhatsApp.';
@@ -307,6 +308,50 @@ const faqs = [
       </div>
     </section>
 
+    <!-- TARJETAS DE REGALO -->
+    <section id="regalo" class="regalo">
+      <div class="wrap regalo-in">
+        <div class="gc-escena" data-gift>
+          <div class="gc-sobre-atras"></div>
+          <div class="gc-tarjeta" id="gcCard" role="button" tabindex="0" aria-label="Sacar la tarjeta del sobre">
+            <div class="gc-brillo"></div>
+            <img class="gc-rama" src="/img/regalo/rama3.webp" alt="" />
+            <Logo class="gc-logo" />
+            <p class="gc-tit"><i></i>Gift card<i></i></p>
+            {GIFT_FRASE && <p class="gc-frase">{GIFT_FRASE}</p>}
+            <div class="gc-det">
+              <p class="gc-monto" id="gcMonto">{clp(GIFT_MONTOS[1])}</p>
+              <p class="gc-nombres">Para <b id="gcPara">alguien especial</b> · De <b id="gcDe">ti</b></p>
+            </div>
+          </div>
+          <div class="gc-sobre">
+            <svg class="gc-v" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M2 3 L50 44 L98 3" fill="none" stroke="#E3C77E" stroke-width=".5" vector-effect="non-scaling-stroke"/></svg>
+            <Logo class="gc-logo-s" />
+            <span class="gc-sello" aria-hidden="true">✦</span>
+            <img class="gc-mono" src="/img/regalo/mono2.webp" alt="" />
+            <img class="gc-rama gc-rama-s" src="/img/regalo/rama3.webp" alt="" />
+          </div>
+          <div class="gc-etiqueta" aria-hidden="true"><span>Un regalo<br>para ti</span><small>✦</small></div>
+          <p class="gc-pista">✦ toca la tarjeta para sacarla</p>
+        </div>
+        <div class="gc-form">
+          <p class="tag rv">Tarjetas de regalo</p>
+          <h2 class="rv">Regala un <em>rubio soñado</em></h2>
+          <p class="gc-txt rv">Elige el monto y nosotras preparamos la tarjeta para esa persona especial. Puede usarla en cualquier servicio del salón.</p>
+          <fieldset class="gc-chips rv"><legend>Monto</legend>
+            {GIFT_MONTOS.map((m, i) => <button type="button" class={i === 1 ? 'on' : ''} data-monto={m}>{clp(m)}</button>)}
+            <button type="button" data-monto="otro">Otro monto</button>
+          </fieldset>
+          <label class="gc-campo gc-otro" hidden><span>Monto</span><input id="gcOtro" inputmode="numeric" placeholder="$ 60.000" /></label>
+          <div class="gc-fila rv">
+            <label class="gc-campo"><span>Para</span><input id="gcInPara" placeholder="Nombre de quien recibe" maxlength="30" /></label>
+            <label class="gc-campo"><span>De</span><input id="gcInDe" placeholder="Tu nombre" maxlength="30" /></label>
+          </div>
+          <a class="pill pill-gold gc-btn rv" id="gcBtn" href={wa()} target="_blank" rel="noopener">Pedir mi tarjeta por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
     <!-- PREGUNTAS -->
     <section id="preguntas" class="faq">
       <div class="wrap narrow">
@@ -490,6 +535,45 @@ const faqs = [
         show(3);
       };
       qz.querySelector('.qz-again').addEventListener('click', () => { ans = []; show(0); });
+    }
+    // tarjetas de regalo
+    const gift = document.querySelector('[data-gift]');
+    if (gift) {
+      const fmt = (n) => '$' + Number(n).toLocaleString('es-CL');
+      let monto = document.querySelector('.gc-chips .on')?.dataset.monto;
+      const otro = document.querySelector('.gc-otro'), inOtro = document.getElementById('gcOtro');
+      const inPara = document.getElementById('gcInPara'), inDe = document.getElementById('gcInDe'), btn = document.getElementById('gcBtn');
+      const upd = () => {
+        const m = monto === 'otro' ? (inOtro.value.replace(/\D/g, '') || '') : monto;
+        document.getElementById('gcMonto').textContent = m ? fmt(m) : '$ —';
+        document.getElementById('gcPara').textContent = inPara.value.trim() || 'alguien especial';
+        document.getElementById('gcDe').textContent = inDe.value.trim() || 'ti';
+        const msg = `Hola! Quiero una gift card de ${m ? fmt(m) : '(monto)'} para: ${inPara.value.trim() || '(nombre)'}, de: ${inDe.value.trim() || '(quien regala)'}`;
+        btn.href = 'https://wa.me/56977576836?text=' + encodeURIComponent(msg);
+      };
+      document.querySelectorAll('.gc-chips button').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('.gc-chips button').forEach((o) => o.classList.toggle('on', o === b));
+        monto = b.dataset.monto; otro.hidden = monto !== 'otro'; if (monto === 'otro') inOtro.focus();
+        gift.classList.remove('pulso'); void gift.offsetWidth; gift.classList.add('pulso'); upd();
+      }));
+      inOtro.addEventListener('input', () => { const d = inOtro.value.replace(/\D/g, ''); inOtro.value = d ? fmt(d) : ''; upd(); });
+      [inPara, inDe].forEach((i) => i.addEventListener('input', upd)); upd();
+      // abrir el sobre al aparecer
+      const gio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { gift.classList.add('abierto'); gio.disconnect(); } }), { threshold: 0.45 });
+      reduce ? gift.classList.add('abierto') : gio.observe(gift);
+      // inclinación 3D con el mouse
+      const card = document.getElementById('gcCard');
+      if (!reduce) gift.addEventListener('pointermove', (e) => { const r = gift.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; card.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg'); card.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg'); });
+      gift.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+      const toggle = () => {
+        if (!gift.classList.contains('abierto') || gift.classList.contains('guardando')) return;
+        if (gift.classList.contains('leida')) { gift.classList.remove('leida'); gift.classList.add('guardando'); card.setAttribute('aria-label', 'Sacar la tarjeta del sobre'); }
+        else { gift.classList.add('leida'); card.setAttribute('aria-label', 'Guardar la tarjeta en el sobre'); }
+      };
+      card.addEventListener('animationend', (e) => { if (e.animationName === 'gcGuardar') gift.classList.remove('guardando'); });
+      gift.addEventListener('click', toggle);
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      [inPara, inDe].forEach((i) => i.addEventListener('focus', () => { if (gift.classList.contains('abierto')) gift.classList.add('leida'); }));
     }
     // progreso de cada transición según el scroll
     const circle = document.querySelector('[data-circle]');
