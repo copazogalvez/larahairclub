@@ -85,6 +85,7 @@ const MONO_IMG = 'data:image/webp;base64,UklGRu7AAABXRUJQVlA4WAoAAAAQAAAAVwIAVQI
         <a href="#servicios">Servicios</a>
         <a href="#precios">Precios</a>
         <a href="#resultados">Resultados</a>
+        <a href="#regalo">Gift cards</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
       <a class="pill pill-gold pill-sm" href={AGENDA} target="_blank" rel="noopener">Agenda tu hora</a>
@@ -211,11 +212,11 @@ const MONO_IMG = 'data:image/webp;base64,UklGRu7AAABXRUJQVlA4WAoAAAAQAAAAVwIAVQI
               <summary>
                 <span class="acc-dot"></span>
                 <span class="acc-t">{c.categoria}<small>{c.items.length} servicios</small></span>
-                <span class="acc-from">{c.items[c.items.length - 1][2] ? 'desde ' + clp(Math.min(...c.items.map((x) => x[2] ?? Infinity))) : 'Consultar'}</span>
+                <span class="acc-from">{'desde ' + clp(Math.min(...c.items.map((x) => x[2] || Infinity)))}</span>
               </summary>
               <ul>
-                {c.items.map(([n, d, p]) => (
-                  <li><span>{n}<small>{d}</small></span><b>{p ? (d.startsWith('desde') ? 'desde ' : '') + clp(p) : clp(p)}</b></li>
+                {c.items.map(([n, d, p, desde]) => (
+                  <li><span>{n}{d && <small>{d}</small>}</span><b>{(desde ? 'desde ' : '') + clp(p)}</b></li>
                 ))}
               </ul>
               <a class="acc-cta" href={AGENDA} target="_blank" rel="noopener">Agenda en línea <span>→</span></a>
@@ -406,18 +407,19 @@ const MONO_IMG = 'data:image/webp;base64,UklGRu7AAABXRUJQVlA4WAoAAAAQAAAAVwIAVQI
     <div class="wrap foot-top">
       <p class="foot-claim">Expertas en rubios, balayage y tratamientos personalizados.</p>
       <div class="foot-links">
-        <div><b>Secciones</b><a href="#servicios">Servicios</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a></div>
+        <div><b>Secciones</b><a href="#servicios">Servicios</a><a href="#precios">Precios</a><a href="#regalo">Gift cards</a><a href="#preguntas">Preguntas</a></div>
         <div><b>Contacto</b><a href={wa()} target="_blank" rel="noopener">WhatsApp</a><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a><a href={MAPS} target="_blank" rel="noopener">Cómo llegar</a><a href={RESENA} target="_blank" rel="noopener">Déjanos tu reseña</a></div>
       </div>
     </div>
     <div class="foot-word" aria-hidden="true"><Logo class="giant-foot" label="" /></div>
-    <p class="foot-copy wrap">© {new Date().getFullYear()} Lara Hair Club · La Serena</p>
+    <p class="foot-copy wrap">© 2027 Lara Hair Club · La Serena</p>
   </footer>
 
   <nav class="barra" aria-label="Acciones rápidas">
     <a href="#servicios" data-sec="servicios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>Servicios</a>
     <a href="#precios" data-sec="precios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M16 7H10a2.5 2.5 0 0 0 0 5h4a2.5 2.5 0 0 1 0 5H7" /></svg>Precios</a>
     <a href="#resultados" data-sec="resultados"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="m4 16 5-5 4 4 3-3 4 4" /></svg>Resultados</a>
+    <a href="#regalo" data-sec="regalo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2" /><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1.5S9 8 12 8c3 0 6-1 6-3.5S14 4 12 8" /></svg>Gift cards</a>
     <a class="barra-cta" href={AGENDA} target="_blank" rel="noopener">Agendar</a>
   </nav>
 
