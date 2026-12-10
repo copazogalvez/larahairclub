@@ -5,39 +5,50 @@ export const INSTAGRAM = 'https://www.instagram.com/larahairclub/';
 export const DIRECCION = 'Av. Guillermo Ulriksen 2965, local 1, La Serena';
 export const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Lara Hair Club, Av. Guillermo Ulriksen 2965, La Serena');
 
+// Precios: [nombre, detalle, valor, esDesde]. valor 0 = sin costo, null = consultar
 export const precios = [
   { categoria: 'Rubios y color', items: [
-    ['Balayage', 'desde 8 h', 175990],
-    ['Babylights', 'desde 6 h', 175990],
-    ['Balayage invertido', 'desde 2 h', 150000],
-    ['Contorno', 'desde 6 h', 85990],
-    ['Color global', 'desde 2 h', 85990],
-    ['Retoque de raíz', 'desde 2 h', 42990],
-    ['Baño de color', 'desde 1 h 30 min', 42990],
+    ['Balayage / Babylights', '', 175000, true],
+    ['Balayage invertido', '', 119000, true],
+    ['Contorno', '', 129990],
+    ['Color global', '', 89000],
+    ['Retoque de raíz · Emulsión Colorante Lazartigue', '1 tubo $59.000 · 1½ tubos $75.000 · 2 tubos $85.000', 59000, true],
+    ['Retoque de raíz · Tratamiento Express L\'Oréal', '', 57990],
+    ['Retoque de raíz · INOA L\'Oréal', '', 45000],
+    ['Retoque de raíz o baño de color · Shades EQ Redken', '', 45000],
+    ['Baño de color', '', 45000, true],
+    ['Baño de color + Fusio-Dose Kérastase', '', 85000],
+  ]},
+  { categoria: 'Cortes, peinados y más', items: [
+    ['Corte de puntas', '', 20000],
+    ['Diseño de corte', '', 30000],
+    ['Corte de chasquilla', '', 12000],
+    ['Corte de cabello niña', '', 20000],
+    ['Lavado + brushing', '', 20000, true],
+    ['Peinado', '', 35000, true],
+    ['Maquillaje', '', 35000, true],
+    ['Botox capilar Blue Diamond', '', 59990],
   ]},
   { categoria: 'Tratamientos', items: [
-    ['Tratamiento K18', 'desde 1 h', 59990],
-    ['Tratamiento Premiere', 'desde 1 h', 59990],
-    ['Tratamiento Olaplex', 'desde 1 h', 55990],
-    ['Tratamiento Kérastase', 'desde 1 h', 50990],
-    ['Botox capilar', 'desde 2 h', 49990],
-    ['Fusio Dose', 'desde 1 h', 39990],
-    ['Tratamiento L\'Oréal', 'desde 1 h', 15990],
-    ['Alisado', 'desde 3 h', 89990],
+    ['Alisado', '', 79990],
+    ['Ritual Premiere Kérastase', '', 59000],
+    ['Ritual Chronologiste Kérastase', '', 63000],
+    ['Ritual Fusio-Dose Kérastase', '', 39000],
+    ['Tratamiento Redken', '', 45000],
+    ['Tratamiento K18', '', 59000],
+    ['Tratamiento Olaplex', '', 59000],
+    ['Evaluación de tratamiento', '', 0],
+    ['Prueba de mechón', '', 0],
   ]},
-  { categoria: 'Cortes y peinados', items: [
-    ['Peinado', 'desde 2 h', 35990],
-    ['Corte elaborado', '1 h', 25990],
-    ['Corte de puntas', '45 min', 20990],
-    ['Lavado y brushing', '1 h', 20990],
-    ['Corte de chasquilla', '30 min', 12990],
-  ]},
-  { categoria: 'Evaluaciones', items: [
-    ['Evaluación de tratamiento', '15 min', null],
-    ['Prueba de mechón', '30 min', null],
+  { categoria: 'Extensiones', items: [
+    ['1 par', 'Cabello ruso premium · 1 g', 17990],
+    ['10 pares', 'Cabello ruso premium · 10 g', 180000],
+    ['20 pares', 'Cabello ruso premium · 20 g', 359000],
+    ['Mantención de extensiones', '', 79000],
+    ['Retiro de extensiones', '', 79000],
   ]},
 ];
-export const clp = (n) => n == null ? 'Consultar' : '$' + n.toLocaleString('es-CL');
+export const clp = (n) => n == null ? 'Consultar' : n === 0 ? 'Sin costo' : '$' + n.toLocaleString('es-CL');
 
 // Agenda en línea (AgendaPro): todos los botones de "Agendar" llevan aquí
 export const AGENDA = 'https://larahairclub.site.agendapro.com/cl/sucursal/354563';
