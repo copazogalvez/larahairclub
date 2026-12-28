@@ -229,7 +229,7 @@ section{padding:110px 0}
 @media (max-width:700px){
   .wa-float{display:none}
   body{padding-bottom:84px}
-  .barra{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;align-items:center;gap:4px;position:fixed;z-index:70;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:8px;border-radius:24px;background:rgba(18,26,22,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.35);transform:translateY(140%);animation:barra .6s 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+  .barra{display:grid;grid-template-columns:repeat(4,1fr) 1.25fr;align-items:center;gap:4px;position:fixed;z-index:70;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:8px;border-radius:24px;background:rgba(18,26,22,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.35);transform:translateY(140%);animation:barra .6s 1.2s cubic-bezier(.2,.8,.2,1) forwards}
   .barra a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:16px;font-size:11px;font-weight:500;color:rgba(255,255,255,.7);text-decoration:none;transition:background .25s,color .25s,transform .15s}
   .barra svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .barra a.on{color:var(--oro2);background:rgba(255,255,255,.08)}

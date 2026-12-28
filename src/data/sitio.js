@@ -58,4 +58,4 @@ export const RESENA = 'https://g.page/r/CU4DLHEmwsq_EAI/review';
 
 // Tarjetas de regalo: montos sugeridos y temporada
 export const GIFT_MONTOS = [30000, 50000, 80000, 100000];
-export const GIFT_FRASE = 'Un regalo para brillar esta Navidad'; // cambiar o dejar vacío fuera de temporada
+export const GIFT_FRASE = 'Un regalo para brillar todo el año'; // cambiar o dejar vacío fuera de temporada
